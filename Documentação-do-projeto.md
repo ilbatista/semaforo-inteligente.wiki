@@ -7,15 +7,32 @@
 
 ## Objetivo desta documentação
 
+Atribuir responsáveis e descrever de forma clara a estrutura do projeto, bem como seu andamento, requisitos, objetivos e informações orçamentárias, seguindo o sistema [5W2H](https://escritoriodeprojetos.com.br/5w2h/).
+
 ## Why? Por que?
 
 ### Situação atual e justificativa
 
+O semáforo inteligente visa promover a acessibilidade, servindo como um meio barato e eficiente. Observa-se que a obrigatoriedade oriunda de normativos como a Resolução n.º 401 de 16/06/2021 tem forçado estados e municípios a se adequarem quanto as ferramentas de inclusão utilizadas para a transposição das chamadas barreiras urbanas.  
+O custo destes recursos, em pesquisa de mercado, se apresentou elevado, principalmente por conta da origem de fabricação de alguns destes, como o “semáforo com parada para pedestres visualmente sinalizada”, o qual, embora represente um avanço, não oferta mais do que indicadores para o pedestre visualmente apto.  
+Deste modo, indivíduos com deficiência visual seletiva de cor (daltonismo) ou perca de visão (parcial ou total) permanecem desassistidos pela tecnologia atualmente implementada. Assim, percebendo tal lacuna é que se propõe a criação de um Semáforo Inteligente Acessível, capaz de emitir um feedback sonoro de auxílio à pessoa com perda visual, bem como mensagens e códigos para aqueles com daltonismo ou deficiência auditiva, de modo que possam utilizar as vias públicas com maior segurança.
+
 ### Objetivos SMART e critérios de sucesso
+
+O projeto será considerado um sucesso se atender a todos os critérios de aceitação das entregas, respeitar as restrições e cumprir o cronograma de execução e atender principalmente os objetivos abaixo:
+
+- Promover acessibilidade no trânsito;
+- Promover maior segurança (redução do número de acidentes);
+- Barateamento dos custos de implantação (projeto, mão-de-obra e recursos nacionais).
 
 ## What? O que?
 
 ### Entregas esperadas
+
+- [x] Auxílio sonoro para pedestres portadores de deficiência visual;
+- [x] Auxílio visual para pedestres portadores de deficiência auditiva;
+- [ ] Disposição alternativa da iluminação, visando auxiliar os pedestres e motoristas portadores de daltonismo.
+- [ ] Funcionalidade de monitoramento remoto do status do(s) semáforo(s). 
 
 ### Requisitos das principais entregas
 
