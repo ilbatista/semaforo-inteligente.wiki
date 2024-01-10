@@ -1,0 +1,1 @@
+Esta é a Wiki do Projeto Semáforo Inteligente.
