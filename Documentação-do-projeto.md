@@ -1,9 +1,13 @@
 ## Controle de versões
 
+<div align="center">
+
 | Versão | Data | Autor | Notas |
 |--|--|--|--|
 | 1 | 05/12/2023 | Jéssica Frocel |  |
 | 2 | 14/12/2023 | Jéssica Frocel |  |
+
+</div>
 
 ## Objetivo desta documentação
 
