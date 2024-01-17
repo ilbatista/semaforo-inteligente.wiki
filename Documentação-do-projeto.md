@@ -86,3 +86,5 @@ O projeto deve ser finalizado no período de 05 meses de duração doprojeto ins
 |Criação do modelo miniaturizado|      | ||  
 
 ## How much? Custos?
+
+T.B.D.
