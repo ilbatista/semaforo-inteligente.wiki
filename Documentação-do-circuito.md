@@ -1,12 +1,15 @@
 ## Representação gráfica do circuito
 
 <div align="center">
+
 ![Representação gráfica do circuito](https://csg.tinkercad.com/things/j98svNqhwuG/t725.png?rev=1704756815432000000&s=&v=1&type=circuits)
+
 </div>
 
 ## Lista de componentes
 
 <div align="center">
+
 |      Nome      | Quantidade |   Componente   |
 |:--------------:|:----------:|:--------------:|
 |       U1       |      1     | Arduino Uno R3 |
@@ -19,4 +22,5 @@
 |     PIEZO1     |      1     |      Piezo     |
 |       R8       |      1     | 220 Ω Resistor |
 |       S1       |      1     |      Botão     |
+
 </div>
