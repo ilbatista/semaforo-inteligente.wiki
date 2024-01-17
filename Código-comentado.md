@@ -1,11 +1,3 @@
-# Sumário
-
-  
-
-[[_TOC_]]
-
-  
-
 # Dependências
 Importa a biblioteca responsável por controlar a tela LCD.
 ```c++
