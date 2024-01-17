@@ -44,18 +44,45 @@ O projeto será considerado um sucesso se atender a todos os critérios de aceit
 
 ### Partes interessadas do projeto
 
+O projeto destina-se para a apresentação à equipe docente do Departamento Acadêmico de Ciência da Computação da Universidade Federal de Rondônia, e à equipe parceira da Samsung Ltda.
+
 ## Where? Onde?
+
+O projeto será realizado nas dependências da Universidade Federal de Rondônia.
 
 ## How? Como?
 
+T.B.D.
+
 ### Premissas
+
+- Utilizar apenas plataformas open-source;
+- Garantir o máximo de acessibilidade, em acordo com a legislação vigente;
+- Priorizar a redução de custos e o uso de tecnologia nacional;
+- Fomentar a indústria tecnológica nacional.
 
 ### Estrutura analítica do projeto
 
+T.B.D.
+
 ### Restrições
+
+- Limitações por parte da plataforma Arduino;
+- Limitações na oferta de componentes nacionalmente.
 
 ### Riscos
 
+- Aumento dos custos mediante a importação de componentes.
+
 ## When? Quando?
+
+O projeto deve ser finalizado no período de 05 meses de duração doprojeto institucional NavTech - Samsumg.
+
+|Planejamento|Datas|Execução|Conclusão|
+| ------ | ------ | ------ | ------ |
+|Definição dos parâmetros|        |X||
+|Elaboração do projeto        |        |X||
+|Criação do protótipo virtual|        |X||
+|Criação do modelo miniaturizado|      | ||  
 
 ## How much? Custos?
