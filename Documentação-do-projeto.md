@@ -6,6 +6,8 @@
 |--|--|--|--|
 | 1 | 05/12/2023 | Jéssica Frocel |  |
 | 2 | 14/12/2023 | Jéssica Frocel |  |
+| 3 | 17/01/2023 | Ives Lima |  |
+| 4 | 18/01/2023 | Jéssica Frocel |  |
 
 </div>
 
@@ -35,10 +37,22 @@ O projeto será considerado um sucesso se atender a todos os critérios de aceit
 
 - [x] Auxílio sonoro para pedestres portadores de deficiência visual;
 - [x] Auxílio visual para pedestres portadores de deficiência auditiva;
-- [ ] Disposição alternativa da iluminação, visando auxiliar os pedestres e motoristas portadores de daltonismo.
+- [ ] Disposição alternativa da iluminação, visando auxiliar os pedestres e motoristas portadores de daltonismo;
 - [ ] Funcionalidade de monitoramento remoto do status do(s) semáforo(s). 
 
 ### Requisitos das principais entregas
+
+- [x] Protótipo do circuito empregando todos os componentes básicos (luzes, tela, botão, alto-falante);
+- [x] Apresentação do protótipo com os features básicos em funcionamento, os quais:
+  - Semáforo para pedestres utilizando timer;
+  - Tela exibindo o status do semáforo;
+  - Alto-falante reproduzindo feedback sonoro do status do semáforo.
+- [x] Revisão do protótipo conforme sugestões de melhoria apontadas durante a primeira apresentação;
+- [x] Apresentação da revisão do protótipo empregando as melhorias apontadas;
+- [ ] Elaboração da próxima revisão, já empregando os features propostos durante a última apresentação;
+- [ ] Apresentação da revisão seguinte empregando as melhorias apontadas;
+- [ ] Elaboração e execução do protótipo em hardware real;
+- [ ] Apresentação do protótipo real em funcionamento.
 
 ## Who? Quem?
 
@@ -51,8 +65,6 @@ O projeto destina-se para a apresentação à equipe docente do Departamento Aca
 O projeto será realizado nas dependências da Universidade Federal de Rondônia.
 
 ## How? Como?
-
-T.B.D.
 
 ### Premissas
 
