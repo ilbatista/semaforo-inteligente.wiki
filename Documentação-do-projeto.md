@@ -90,6 +90,8 @@ T.B.D.
 
 O projeto deve ser finalizado no período de 05 meses de duração doprojeto institucional NavTech - Samsumg.
 
+<div align="center">
+
 |Planejamento|Datas|Execução|Conclusão|
 | ------ | ------ | ------ | ------ |
 |Definição dos parâmetros|        |X||
@@ -97,9 +99,13 @@ O projeto deve ser finalizado no período de 05 meses de duração doprojeto ins
 |Criação do protótipo virtual|        |X||
 |Criação do modelo miniaturizado|      | ||  
 
+</div>
+
 ## How much? Custos?
 
 Tabela de custo parciais:
+
+<div align="center">
 
 | Unidade |          Peça          | Valor unidade | Necessário | Adquiridos | Valor |
 |:-------:|:----------------------:|:-------------:|:----------:|:----------:|:-----:|
@@ -112,3 +118,5 @@ Tabela de custo parciais:
 | 1 kit   | led                    |          18,8 |          1 | x          |  18,8 |
 | 1 kit   | shifth registor        |          6,12 |          1 | x          |  6,12 |
 |  Total  |                        |               |            |            |       |
+
+</div>
