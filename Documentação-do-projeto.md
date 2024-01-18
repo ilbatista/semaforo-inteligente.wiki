@@ -119,6 +119,6 @@ Tabela de custo parciais:
 |       1 | Buzzer                 |          5,69 |          1 | x          |  5,69 |
 | 1 kit   | LED                    |          18,8 |          1 | x          |  18,8 |
 | 1 kit   | Shift register 8-bits 74HC595        |          6,12 |          1 | x          |  6,12 |
-|  Total  |                        |               |            |            |       |
+|  Total  |                        |               |            |            |    117,11   |
 
 </div>
