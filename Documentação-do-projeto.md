@@ -105,7 +105,7 @@ O projeto deve ser finalizado no período de 05 meses de duração doprojeto ins
 
 ## How much? Custos?
 
-Tabela de custo parciais:
+Tabela de custos parciais:
 
 <div align="center">
 
