@@ -109,14 +109,14 @@ Tabela de custo parciais:
 
 | Unidade |          Peça          | Valor unidade | Necessário | Adquiridos | Valor |
 |:-------:|:----------------------:|:-------------:|:----------:|:----------:|:-----:|
-|       1 | monitor 256x256        |            67 |          5 |            |       |
-|       1 | controlador de led 12p |            75 |          1 |            |       |
-|       1 | placaesp32             |            50 |          1 | x          |    50 |
-|       1 | protoboard             |             9 |          2 | x          |    18 |
-|       1 | lcd                    |          9,25 |          2 | x          |  18,5 |
-|       1 | buzzer                 |          5,69 |          1 | x          |  5,69 |
-| 1 kit   | led                    |          18,8 |          1 | x          |  18,8 |
-| 1 kit   | shifth registor        |          6,12 |          1 | x          |  6,12 |
+|       1 | Matriz LED 256x256mm        |            67 |          5 |            |       |
+|       1 | Controlador de led 12 portas |            75 |          1 |            |       |
+|       1 | Placa ESP32 + breakout             |            50 |          1 | x          |    50 |
+|       1 | Protoboard             |             9 |          2 | x          |    18 |
+|       1 | LCD LCD1602                    |          9,25 |          2 | x          |  18,5 |
+|       1 | Buzzer                 |          5,69 |          1 | x          |  5,69 |
+| 1 kit   | LED                    |          18,8 |          1 | x          |  18,8 |
+| 1 kit   | Shift register 8-bits 74HC595        |          6,12 |          1 | x          |  6,12 |
 |  Total  |                        |               |            |            |       |
 
 </div>
