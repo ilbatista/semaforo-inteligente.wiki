@@ -20,7 +20,9 @@ Atribuir responsáveis e descrever de forma clara a estrutura do projeto, bem co
 ### Situação atual e justificativa
 
 O semáforo inteligente visa promover a acessibilidade, servindo como um meio barato e eficiente. Observa-se que a obrigatoriedade oriunda de normativos como a Resolução n.º 401 de 16/06/2021 tem forçado estados e municípios a se adequarem quanto as ferramentas de inclusão utilizadas para a transposição das chamadas barreiras urbanas.  
+
 O custo destes recursos, em pesquisa de mercado, se apresentou elevado, principalmente por conta da origem de fabricação de alguns destes, como o “semáforo com parada para pedestres visualmente sinalizada”, o qual, embora represente um avanço, não oferta mais do que indicadores para o pedestre visualmente apto.  
+
 Deste modo, indivíduos com deficiência visual seletiva de cor (daltonismo) ou perca de visão (parcial ou total) permanecem desassistidos pela tecnologia atualmente implementada. Assim, percebendo tal lacuna é que se propõe a criação de um Semáforo Inteligente Acessível, capaz de emitir um feedback sonoro de auxílio à pessoa com perda visual, bem como mensagens e códigos para aqueles com daltonismo ou deficiência auditiva, de modo que possam utilizar as vias públicas com maior segurança.
 
 ### Objetivos SMART e critérios de sucesso
