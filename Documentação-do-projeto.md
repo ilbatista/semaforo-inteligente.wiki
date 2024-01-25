@@ -8,6 +8,7 @@
 | 2 | 14/12/2023 | Jéssica Frocel |  |
 | 3 | 17/01/2023 | Ives Lima |  |
 | 4 | 18/01/2023 | Jéssica Frocel |  |
+| 5 | 25/01/2023 | Jéssica Frocel |  |
 
 </div>
 
