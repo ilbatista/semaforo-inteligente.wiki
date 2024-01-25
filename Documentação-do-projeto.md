@@ -92,6 +92,8 @@ T.B.D.
 
 O projeto deve ser finalizado no período de 05 meses de duração doprojeto institucional NavTech - Samsumg.
 
+<div align="center">
+
 |      Etapas de Planejamento     | Novembro | Dezembro | Janeiro | Fevereiro | Março |
 |:-------------------------------:|:--------:|:--------:|:-------:|:---------:|:-----:|
 |     Definição dos parâmetros    |     x    |     x    |         |           |       |
@@ -99,6 +101,8 @@ O projeto deve ser finalizado no período de 05 meses de duração doprojeto ins
 |   Criação do protótipo virtual  |          |          |    x    |     x     |       |
 | Criação do modelo miniaturizado |          |          |         |     x     |       |
 |   Apresentação do modelo final  |          |          |         |           |   x   |
+
+</div>
 
 ## How much? Custos?
 
