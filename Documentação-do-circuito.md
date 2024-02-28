@@ -6,6 +6,10 @@
 
 </div>
 
+## Esquema do circuito
+
+![Esquema do circuito](https://i.postimg.cc/GpzczJN7/Semaforo-Inteligente-v4-Esquem-tico.jpg)
+
 ## Lista de componentes
 
 <div align="center">
