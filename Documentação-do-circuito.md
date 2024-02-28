@@ -1,4 +1,4 @@
-## Representação gráfica do circuito
+## Esquema gráfico do circuito
 
 <div align="center">
 
@@ -6,7 +6,7 @@
 
 </div>
 
-## Esquema do circuito
+## Esquema elétrico do circuito
 
 ![Esquema do circuito](https://i.postimg.cc/GpzczJN7/Semaforo-Inteligente-v4-Esquem-tico.jpg)
 
