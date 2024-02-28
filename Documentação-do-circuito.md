@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Representação gráfica do circuito](https://csg.tinkercad.com/things/j98svNqhwuG/t725.png?rev=1704756815432000000&s=&v=1&type=circuits)
+![Representação gráfica do circuito](https://i.postimg.cc/B6c2mysW/Captura-de-tela-2024-02-28-131013.png)
 
 </div>
 
