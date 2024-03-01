@@ -1,14 +1,16 @@
+# Protótipo funcional inicial (Arduino Uno Rev. 3)
+
 ## Esquema gráfico do circuito
 
 <div align="center">
 
-![Representação gráfica do circuito](https://i.postimg.cc/B6c2mysW/Captura-de-tela-2024-02-28-131013.png)
+![Semaforo-Inteligente-v4-bb.jpg](https://postimg.cc/PPRGCg3R)
 
 </div>
 
 ## Esquema elétrico do circuito
 
-![Esquema do circuito](https://i.postimg.cc/GpzczJN7/Semaforo-Inteligente-v4-Esquem-tico.jpg)
+![Semaforo-Inteligente-v4-Esquem-tico.jpg](https://postimg.cc/MnMCV9gK)
 
 ## Lista de componentes
 
@@ -26,3 +28,17 @@
 |          U3          |      1     |   LCD 16 x 2   |
 
 </div>
+
+# Protótipo funcional revisado (ESP-WROOM-32)
+
+## Esquema gráfico do circuito
+
+<div align="center"></div>
+
+## Esquema elétrico do circuito
+
+<div align="center"></div>
+
+## Lista de componentes
+
+<div align="center"></div>
