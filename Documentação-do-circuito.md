@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[![Semaforo-Inteligente-v4-bb.jpg](https://i.postimg.cc/HkpThHQd/Semaforo-Inteligente-v4-bb.jpg)](https://postimg.cc/PPRGCg3R)
+[![Semaforo-Inteligente-v4-Esquem-tico.jpg](https://i.postimg.cc/6pYBsS0R/Semaforo-Inteligente-v4-Esquem-tico.jpg)](https://postimg.cc/MnMCV9gK)
 
 </div>
 
