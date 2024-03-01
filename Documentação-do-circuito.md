@@ -1,10 +1,10 @@
-# Protótipo funcional inicial (Arduino Uno Rev. 3)
+# Protótipo funcional inicial (Revisões 1 a 4)
 
 ## Esquema gráfico do circuito
 
 <div align="center">
 
-[![Semaforo-Inteligente-v4-bb.jpg](https://i.postimg.cc/HkpThHQd/Semaforo-Inteligente-v4-bb.jpg)](https://postimg.cc/PPRGCg3R)
+[![Semaforo-Inteligente-v4-bb.jpg](https://i.postimg.cc/CMZc866N/Semaforo-Inteligente-v4-bb.jpg)](https://postimg.cc/kDmN3wC6)
 
 </div>
 
@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[![Semaforo-Inteligente-v4-Esquem-tico.jpg](https://i.postimg.cc/6pYBsS0R/Semaforo-Inteligente-v4-Esquem-tico.jpg)](https://postimg.cc/MnMCV9gK)
+[![Semaforo-Inteligente-v4-Esquem-tico.jpg](https://i.postimg.cc/J79P5cfW/Semaforo-Inteligente-v4-Esquem-tico.jpg)](https://postimg.cc/BtBTqDZh)
 
 </div>
 
