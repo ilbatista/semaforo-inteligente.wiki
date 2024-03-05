@@ -107,9 +107,7 @@ O projeto deve ser finalizado no período de 05 meses de duração doprojeto ins
 
 ## How much? Custos?
 
-Tabela de custos parciais:
-
-Compreendendo até a Revisão 4 do projeto, e incluindo componentes secundários necessários à montagem.
+Compreendendo até a Revisão 4 do projeto, e incluindo componentes secundários necessários à montagem, o projeto incorre um custo total de R$ 121,75.
 
 <div align="center">
 
@@ -123,6 +121,6 @@ Fonte: Eletrogate
 
 </figcaption>
 
-</figure>                       |               |            |            |    117,11   |
+</figure>
 
 </div>
