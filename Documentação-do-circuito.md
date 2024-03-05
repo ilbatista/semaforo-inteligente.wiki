@@ -35,6 +35,8 @@
 
 ## Custos para montagem do protótipo
 
+Estão inclusos os componentes secundários necessários à montagem.
+
 <div align="center">
 
 <figure>
