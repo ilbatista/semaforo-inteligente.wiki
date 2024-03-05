@@ -109,18 +109,20 @@ O projeto deve ser finalizado no período de 05 meses de duração doprojeto ins
 
 Tabela de custos parciais:
 
+Compreendendo até a Revisão 4 do projeto, e incluindo componentes secundários necessários à montagem.
+
 <div align="center">
 
-| Unidade |          Peça          | Valor unidade | Necessário | Adquiridos | Valor |
-|:-------:|:----------------------:|:-------------:|:----------:|:----------:|:-----:|
-|       1 | Matriz LED 256x256mm        |            67 |          5 |            |       |
-|       1 | Controlador de led 12 portas |            75 |          1 |            |       |
-|       1 | Placa ESP32 + breakout             |            50 |          1 | x          |    50 |
-|       1 | Protoboard             |             9 |          2 | x          |    18 |
-|       1 | LCD LCD1602                    |          9,25 |          2 | x          |  18,5 |
-|       1 | Buzzer                 |          5,69 |          1 | x          |  5,69 |
-| 1 kit   | LED                    |          18,8 |          1 | x          |  18,8 |
-| 1 kit   | Shift register 8-bits 74HC595        |          6,12 |          1 | x          |  6,12 |
-|  Total  |                        |               |            |            |    117,11   |
+<figure>
+
+[![Carrinho-v4.png](https://i.postimg.cc/15n80Rp7/Carrinho-v4.png)](https://postimg.cc/ykK6sHp0)
+
+<figcaption>
+
+Fonte: Eletrogate
+
+</figcaption>
+
+</figure>                       |               |            |            |    117,11   |
 
 </div>
