@@ -33,6 +33,24 @@
 
 </div>
 
+## Custos para montagem do protótipo
+
+<div align="center">
+
+<figure>
+
+[![Carrinho-v4.png](https://i.postimg.cc/15n80Rp7/Carrinho-v4.png)](https://postimg.cc/ykK6sHp0)
+
+<figcaption>
+
+Fonte: Eletrogate
+
+</figcaption>
+
+</figure>
+
+</div>
+
 # Protótipo funcional revisado (ESP-WROOM-32)
 
 ## Esquema gráfico do circuito
