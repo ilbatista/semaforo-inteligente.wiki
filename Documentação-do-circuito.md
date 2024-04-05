@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![Semaforo-Inteligente-v5-2-bb.png](https://i.postimg.cc/x1R8h6vR/Semaforo-Inteligente-v5-2-bb.png)](https://postimg.cc/yDD7SXrg)
+[![Semaforo-Inteligente-v5-2-bb.jpg](https://i.postimg.cc/QdFjs7y2/Semaforo-Inteligente-v5-2-bb.jpg)](https://postimg.cc/fVQGfVZC)
 
 </div>
 
@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[![Semaforo-Inteligente-v5-2-Esquem-tico.png](https://i.postimg.cc/cHVLw2Ws/Semaforo-Inteligente-v5-2-Esquem-tico.png)](https://postimg.cc/ZBxmhf0g)
+[![Semaforo-Inteligente-v5-2-Esquem-tico.jpg](https://i.postimg.cc/NGbtHbqh/Semaforo-Inteligente-v5-2-Esquem-tico.jpg)](https://postimg.cc/bdG4XxwL)
 
 </div>
 
