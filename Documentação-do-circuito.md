@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![Semaforo-Inteligente-v5-2-bb.jpg](https://i.postimg.cc/QdFjs7y2/Semaforo-Inteligente-v5-2-bb.jpg)](https://postimg.cc/fVQGfVZC)
+[![Semaforo-Inteligente-v5-2-bb.jpg](https://i.postimg.cc/26JKpLhj/Semaforo-Inteligente-v5-2-bb.jpg)](https://postimg.cc/phfZzTs3)
 
 </div>
 
