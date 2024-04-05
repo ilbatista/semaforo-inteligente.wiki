@@ -12,7 +12,8 @@
 
 <div align="center">
 
-[![Semaforo-Inteligente-v5-2-Esquem-tico.jpg](https://i.postimg.cc/59B4mGjj/Semaforo-Inteligente-v5-2-Esquem-tico.jpg)](https://postimg.cc/Rq0xSg7z)
+[![Semaforo-Inteligente-v5-2-Esquem-tico.jpg](https://i.postimg.cc/FRbD6kPL/Semaforo-Inteligente-v5-2-Esquem-tico.jpg)](https://postimg.cc/xJCvJ8Vf)
+
 </div>
 
 ## Lista de componentes
