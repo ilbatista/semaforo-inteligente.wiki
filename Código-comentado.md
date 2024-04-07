@@ -43,10 +43,10 @@ Button botao(17);
 ```
   
 Cria os estados do autômato finito.
-- [fechado()](#fechado())
-- [amarelo()](#amarelo())
-- [aberto()](#aberto())
-- [abertoPCD()](#abertoPCD)
+- [fechado()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#fechado())
+- [amarelo()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#amarelo())
+- [aberto()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#aberto())
+- [abertoPCD()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#abertoPCD)
 ```c++
 State Fechado = State(fechado);
 State Amarelo = State(amarelo);
@@ -110,7 +110,7 @@ botao.begin();
 **Condicional**: é executado caso o botão seja pressionado enquanto o semáforo está no status adequado (aberto para pedestres).
 ```c++
 if (botao.pressed() && semaforo.isInState(Aberto)){
-    ...
+...
 }
 ```
 
@@ -146,8 +146,8 @@ contando = true;
 ```
 
 Chama os métodos para atualizar os painéis LED conforme o estado atual.
-- [verde_c()](#verde_c())
-- [vermelho_p()](#vermelho_p())
+- [verde_c()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#verde_c())
+- [vermelho_p()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#vermelho_p())
 ```c++
 verde_c();
 vermelho_p();
@@ -231,7 +231,7 @@ contando = true;
 ```
 
 Chama os métodos para atualizar os painéis LED conforme o estado atual.
-- [amarelo_c()](#amarelo_c())
+- [amarelo_c()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#amarelo_c())
 ```c++
 amarelo_c();
 ```
@@ -314,8 +314,8 @@ contando = true;
 ```
 
 Chama os métodos para atualizar os painéis LED conforme o estado atual.
-- [vermelho_c()](#vermelho_c())
-- [verde_p()](#verde_p())
+- [vermelho_c()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#vermelho_c())
+- [verde_p()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#verde_p())
 ```c++
 vermelho_c();
 verde_p();
@@ -399,8 +399,8 @@ contando = true;
 ```
 
 Chama os métodos para atualizar os painéis LED conforme o estado atual.
-- [vermelho_c()](#vermelho_c())
-- [verde_p()](#verde_p())
+- [vermelho_c()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#vermelho_c())
+- [verde_p()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#verde_p())
 ```c++
 vermelho_c();
 verde_p();
