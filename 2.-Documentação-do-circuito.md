@@ -110,7 +110,7 @@ botao.begin();
 **Condicional**: é executado caso o botão seja pressionado enquanto o semáforo está no status adequado (aberto para pedestres).
 ```c++
 if (botao.pressed() && semaforo.isInState(Aberto)){
-...
+    ...
 }
 ```
 
