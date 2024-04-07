@@ -43,9 +43,9 @@ Button botao(17);
 ```
   
 Cria os estados do autômato finito.
-- [fechado()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#fechado())
-- [amarelo()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#amarelo())
-- [aberto()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#aberto())
+- [fechado()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#fechado)
+- [amarelo()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#amarelo)
+- [aberto()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#aberto)
 - [abertoPCD()](https://github.com/ilbatista/semaforo-inteligente/wiki/C%C3%B3digo-comentado#abertoPCD)
 ```c++
 State Fechado = State(fechado);
