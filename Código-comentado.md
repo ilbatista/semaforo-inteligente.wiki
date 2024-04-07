@@ -129,7 +129,7 @@ Transiciona imediatamente o autômato para o estado 4, referente ao timer extend
 semaforo.immediateTransitionTo(AbertoPCD);
 ```
 
-_(Fim do condicional)._
+_Fim do condicional._
 
  Atualiza o autômato. 
 ```c++
