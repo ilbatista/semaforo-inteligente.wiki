@@ -1,310 +1,586 @@
-# Dependências
-Importa a biblioteca responsável por controlar a tela LCD.
-```c++
-#include <LiquidCrystal.h>
-```
-Cria o objeto que representará e controlará a tela LCD. Os argumentos utilizados encontram-se na seguinte ordem.
+## Métodos principais
+### Definições
 
-_LiquidCrystal objeto(RS, E, D4, D5, D6, D7)_, onde:
+Adicionando as bibliotecas a serem utilizadas pelo projeto.
+```c++
+#include "LiquidCrystal_I2C.h"
+#include "Button.h"
+#include "FiniteStateMachine.h"
+#include "Adafruit_NeoPixel.h"
+#include "math.h"
+```
 
--   **RS**: _Register select_, seletor de registro. Armazena os comandos a serem executados pela tela ao receber um sinal _LOW_ e armazena os dados a serem exibidos pela tela ao receber um sinal _HIGH_.
--   **E**: Envia os dados para os pinos de dados quando recebe um pulso de voltagem.
--   **D4 - D7**: Pinos que receberão os dados a serem exibidos na tela.
+  Define os pinos que controlam cada painel e a quantidade de LED´s que cada um possui. No caso deste projeto são utilizados dois painéis independentes.
 ```c++
-LiquidCrystal lcd(0, 1, 4, 5, 6, 7);
+#define PIN_WS2812B_1 32
+#define PIN_WS2812B_2 33
 ```
-Cria um array bidimensional do tipo byte.
 
-_byte array[x][y]_, onde:
+Define a quantidade de LED´s por painel.
+```c++
+#define NUM_PIXELS 64
+```
 
--   **x**: Número de linhas.
--   **y**: Número de colunas.
+ Define o pino que controla o buzzer 
+```c++
+#define buzzer 16
+```
+  
+Instancia os painéis LED.
+```c++
+Adafruit_NeoPixel ws2812b_1(NUM_PIXELS, PIN_WS2812B_1, NEO_GRB + NEO_KHZ800);
+Adafruit_NeoPixel ws2812b_2(NUM_PIXELS, PIN_WS2812B_2, NEO_GRB + NEO_KHZ800);
+```
 
-Neste caso o array será utilizado para criar o carácter o qual será animado na tela LCD. Cada linha representa um índice (index) ou estado do caracter, formado por oito bits, e com cada coluna representando um destes bits.
+Instancia a tela LCD da botoeira a ser acionada pelo pedestre. 
 ```c++
-byte p[2][8] = {
-  {B01100,B01100,B00000,B01110,B01100,B01100,B01100,B01110},
-  {B01100,B01100,B00000,B01110,B11100,B01100,B11010,B10011}
-};
+LiquidCrystal_I2C lcd(0x27,16,2);
 ```
-Cria a variável a qual será utilizada para armazenar o timer interno da aplicação. Este timer será utilizado para controlar a execução do ciclo do semáforo.
-```c++
-unsigned long timerInterno;
-```
-Cria uma variável a qual será utilizada para definir a posição do carácter na tela, durante a execução da animação.
-```c++
-int posicao = 3;
-```
-Cria uma variável a qual será utilizada para definir o índice do carácter a ser exibido na tela, durante a execução da animação.
-```c++
-byte indice = 0;
-```
-# Métodos principais
-## setup( )
-O timer interno registra o momento em que a aplicação começou a execução.
-```c++
-timerInterno = millis();
-```
-DDRD configura os registradores de portas para os pinos **0** a **7**, com **0** significando _INPUT_ (entrada) e **1** significando _OUTPUT_ (saída).
 
-No caso, está sendo configurado o pino **2** como **entrada** e os demais como **saída**.
+Instancia o botão e define o pino que o controla.
 ```c++
-DDRD = 0b11111011;
+Button botao(17);
 ```
-DDRB configura os registradores de portas para os pinos **8** a **13**.
+  
+Cria os estados do autômato finito.
+- [fechado()](#fechado())
+- [amarelo()](#amarelo())
+- [aberto()](#aberto())
+- [abertoPCD()](#abertoPCD)
+```c++
+State Fechado = State(fechado);
+State Amarelo = State(amarelo);
+State Aberto = State(aberto);
+State AbertoPCD = State(abertoPCD);
+```
+  
+Instancia o autômato finito, já no primeiro estado
+```c++
+FSM semaforo = FSM(Fechado);
+```
+  
+Configura os timers internos da aplicação. Este projeto emprega o método <kbd>millis()</kbd> e um timer atualizado a cada 1 segundo.
+```c++
+unsigned long millisInicial = 0;
+unsigned long millisAtual = 0;
+const long intervalo = 1000;
+```
+  
+Configuração dos timers dos estados do autômato
+```c++
+int t_fechado = 10;
+int t_amarelo = 5;
+int t_aberto = 10;
+int t_abertoPCD = 30;
+```
 
-No caso, todos os pinos de **8** a **13** estão sendo configurados como **saída**.
+Ativa o contador regressivo.
 ```c++
-DDRB = 0b111111;
+bool contando = true;
 ```
-Cria os caracteres com base no array criado inicialmente.
+  
+### setup()
+
+Configura os pinos dos painéis LED e do buzzer como saída.
 ```c++
-for(byte i=0;i<2;i++)
-{
-  lcd.createChar(i,p[i]);
+pinMode (PIN_WS2812B_1, OUTPUT);
+pinMode (PIN_WS2812B_2, OUTPUT);
+pinMode(buzzer, OUTPUT);
+```
+
+Inicia os painéis LED
+```c++
+ws2812b_1.begin();
+ws2812b_2.begin();
+```
+
+Inicia a tela LCD da botoeira
+```c++
+lcd.init();
+```
+  
+Inicia o botão
+```c++
+botao.begin();
+```
+
+  
+### loop()
+
+**Condicional**: é executado caso o botão seja pressionado enquanto o semáforo está no status adequado (aberto para pedestres).
+```c++
+if (botao.pressed() && semaforo.isInState(Aberto)){
+	...
 }
 ```
-Inicializa a interface da tela e especifica as suas respectivas dimensões.
 
-_lcd.begin(x,y)_, onde:
+Soma o timer extendido ao timer existente.
+```c++
+t_abertoPCD = t_aberto + t_abertoPCD;
+```
 
--   **x**: caracteres por linha.
--   **y**: quantidade de linhas.
+Reproduz um sinal sonoro distinto com o buzzer, para acusar o pressionamento do botão.
 ```c++
-lcd.begin(16,2);
+tone(buzzer,1500,250);
 ```
-Exibe uma mensagem de apresentação na tela, com uma espera de 2 segundos e depois limpando-a ao final do processo.
-```c++
-lcd.print("    Grupo: 4    ");
-delay(2000);
-lcd.clear(); 
-lcd.print("    Semaforo    ");
-lcd.setCursor(0,1);
-lcd.print("  Inteligente!  ");
-delay(2000);
-lcd.clear();
-```
-Reproduz um tom de 500 Hz por 100 milissegundos.
-```c++
-tone(3,500,100);
-```
-Configura os registradores de portas para os pinos **8** a **13**, onde se encontram os LED´s que representam o semáforo.
 
-No caso, pinos **10** e **11** como _HIGH_ e demais como _LOW_, representando:
+Transiciona imediatamente o autômato para o estado 4, referente ao timer extendido para PcD.
+```c++
+semaforo.immediateTransitionTo(AbertoPCD);
+```
 
--   Acesos:
-    -   Sinal verde para os carros.
-    -   Sinal vermelho para os pedestres.
--   Demais LED´s apagados.
+_(Fim do condicional)._
+
+ Atualiza o autômato. 
 ```c++
-PORTB = 0b001100;
+semaforo.update();
 ```
-Exibe uma mensagem na tela, representando o status do semáforo de pedestres.
+## Métodos auxiliares
+
+### Controles do autômato
+#### fechado()
+
+Ativa o contador regressivo.
 ```c++
-lcd.print("Passagem fechada");
-lcd.setCursor(0,1);
-lcd.print("################");
+contando = true;
 ```
-## loop( )
-Registra o pressionamento do botão, com um intervalo de 50 milissegundos para a estabilização dos sensores.
+
+Chama os métodos para atualizar os painéis LED conforme o estado atual.
+- [verde_c()](#verde_c())
+- [vermelho_p()](#vermelho_p())
 ```c++
-int botao = digitalRead(2);
-delay(50);
+verde_c();
+vermelho_p();
 ```
-Executa o bloco de código ao registrar o pressionamento do botão num intervalo de mais de 5 segundos do início da execução da aplicação ou do fim do último ciclo realizado...
+
+Registra o momento em que estado foi carregado
 ```c++
-if(botao == HIGH &&(millis() - timerInterno) > 5000){
-  ...
+millisAtual = millis();
+```
+
+**Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
+```c++
+if(millisAtual - millisInicial > intervalo && contando) {
+	...
 }
 ```
-...no qual primeiramente é reproduzido um tom de 750 Hz por 100 milissegundos...
-```c++
-tone(3,750,100);
-```
-...e então é executado o método que aciona o ciclo do semáforo, [`acionaSemaforo()`](https://gitlab.com/navetech/SemaforoInteligente/-/blob/main/Codigo_comentado.md?ref_type=heads#acionasemaforo-).
-```c++
-acionaSemaforo();
-```
-# Métodos auxiliares
-## acionaSemaforo( )
-Configura os registradores de portas para os pinos **8** a **13**, no caso sendo os pinos **9** e **11** como _HIGH_ e demais como _LOW_, representando:
 
--   Acesos:
-    -   Sinal amarelo para os carros.
-    -   Sinal vermelho para os pedestres.
--   Demais LED´s apagados.
+Atualiza o timer inicial.
 ```c++
-PORTB = 0b001010;
+millisInicial = millis();
 ```
-Limpa a tela e exibe uma mensagem na tela, representando o status do semáforo de pedestres.
-```c++
-lcd.home();
-lcd.print("    Atencao!    ");
-delay(5000);
-lcd.clear();
-```
-Reproduz um tom de 1 kHz por 100 milissegundos.
-```c++
-tone(3,1000,100);
-```
-Configura os registradores de portas para os pinos **8** a **13**, no caso sendo os pinos **8** e **12** como _HIGH_ e demais como _LOW_, representando:
 
--   Acesos:
-    -   Sinal vermelho para os carros.
-    -   Sinal verde para os pedestres.
--   Demais LED´s apagados.
-```c++
-PORTB = 0b010001;
-```
-Exibe uma mensagem na tela, representando o status do semáforo de pedestres.
-
-> Neste caso a mensagem utilizará apenas a primeira linha da tela, visto que foi implementada uma animação na segunda linha.
-
-```c++
-lcd.print(" Passagem livre ");
-```
-Ajusta a posição do cursor de forma a executar a animação de forma centralizada na tela.
-```c++
-posicao = 3;
-```
-Este laço de repetição executa por 20 vezes o bloco de código relacionado à animação...
-```c++
-for (int x=0; x<20; x++){
-  ...
-}
-```
-...no qual é executado o método [`animacao()`](https://gitlab.com/navetech/SemaforoInteligente/-/blob/main/Codigo_comentado.md?ref_type=heads#animacao-), seguido por um delay de 500 milissegundos.
-
-> As vinte repetições de 500 milissegundos cada totalizam 10 segundos.
-
-> Cada vez em que o método [`animacao()`](https://gitlab.com/navetech/SemaforoInteligente/-/blob/main/Codigo_comentado.md?ref_type=heads#animacao-) é executado, o carácter avança uma posição na tela. Daí o uso de um loop para que a animação percorra a extensão da tela. 
-
-```c++
-animacao();
-delay(500);
-```
-Cria uma variável a ser utilizada como o timer para o fechamento do semáforo de pedestres.
-```c++
-int t = 5;
-```
-Ajusta a posição do cursor de forma a executar a animação de forma centralizada na tela.
-```c++
-posicao = 3;
-```
-Este laço de repetição executa por 5 vezes o bloco de código relacionado à animação...
-```c++
-for (int x=0; x<5; x++){
-  ...
-}
-```
-...no qual primeiramente é exibida uma mensagem na primeira linha da tela...
-```c++
-lcd.home();
-lcd.print("Fechando em 0:0");
-```
-...exibe o timer na posição adequada na tela...
-```c++
-lcd.setCursor(15,0);
-lcd.print(t);
-```
-...reproduz de um tom de 1 kHz por 100 milissegundos.
-```c++
-tone(3,1000,100);
-```
-...decrementa o timer...
-```c++
-t--;
-```
-...apaga o sinal verde para pedestres...
-
-`PORTB = 0b000001`: pinos **8** como _HIGH_ e demais como _LOW_, representando:
-
--   Sinal vermelho para os carros aceso.
--   Sinal verde para os pedestres apagado.
-```c++
-PORTB = 0b000001;
-```
-...executa o método [`animacao()`](https://gitlab.com/navetech/SemaforoInteligente/-/blob/main/Codigo_comentado.md?ref_type=heads#animacao-), seguido por um delay de 500 milissegundos...
-```c++
-animacao();
-delay(500);
-```
-...acende novamente o sinal verde para pedestres...
-
-`PORTB = 0b010001`: pinos **8** e **12** como _HIGH_ e demais como _LOW_, representando:
-
--   Sinal vermelho para os carros aceso.
--   Sinal verde para os pedestres aceso.
-```c++
-PORTB = 0b010001;
-```
-...e novamente executa o método [`animacao()`](https://gitlab.com/navetech/SemaforoInteligente/-/blob/main/Codigo_comentado.md?ref_type=heads#animacao-), seguido por um delay de 500 milissegundos.
-```c++
-animacao();
-delay(500);
-```
-Após finalizado o loop, limpa a tela.
+Prepara a tela LCD da botoeira para exibir o timer.
 ```c++
 lcd.clear();
-```
-Reproduz um tom de 500 Hz por 100 milissegundos.
-```c++
-tone(3,500,100);
-```
-Configura os registradores de portas para os pinos **8** a **13**, no caso sendo os pinos **10** e **11** como _HIGH_ e demais como _LOW_, representando:
-
--   Acesos:
-    -   Sinal verde para os carros.
-    -   Sinal vermelho para os pedestres.
--   Demais LED´s apagados.
-```c++
-PORTB = 0b001100;
-```
-Exibe uma mensagem na tela, representando o status do semáforo de pedestres.
-```c++
-lcd.print("Passagem fechada");
+lcd.print("Fechado pedestre");
 lcd.setCursor(0,1);
-lcd.print("################");
+lcd.print("00:");
 ```
-O timer registra o momento em que o ciclo do semáforo é concluído, de forma a permitir que este possa ser executado novamente.
+
+Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
 ```c++
-timerInterno = millis();
+if(t_fechado > 9){
+	lcd.print(t_fechado);
+} else {
+	lcd.print("0" + String(t_fechado));
+}
 ```
-## animacao( )
-Posiciona o cursor no início da segunda linha.
+
+Reproduz um sinal sonoro distinto através do buzzer.
 ```c++
+tone(buzzer,500,100);
+```
+
+Decresce o timer para o estado atual.
+```c++
+t_fechado--;
+```
+
+**Condicional 2**: é executado quando o timer chega a 0 segundos.
+```c++
+if(t_fechado < 1){
+	...
+}
+```
+
+Para o contador.
+```c++
+contando = false;
+```
+
+Reseta o timer para este estado.
+```c++
+t_fechado = 10;
+```
+
+Transiciona para o próximo estado do autômato.
+```c++
+semaforo.transitionTo(Amarelo);
+```
+
+_Fim do condicional 2._
+
+_Fim do condicional 1._
+
+#### amarelo(){
+
+Ativa o contador regressivo.
+```c++
+contando = true;
+```
+
+Chama os métodos para atualizar os painéis LED conforme o estado atual.
+- [amarelo_c()](#amarelo_c())
+```c++
+amarelo_c();
+```
+
+Registra o momento em que estado foi carregado
+```c++
+millisAtual = millis();
+```
+
+**Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
+```c++
+if(millisAtual - millisInicial > intervalo && contando) {
+	...
+}
+```
+
+Atualiza o timer inicial.
+```c++
+millisInicial = millis();
+```
+
+Prepara a tela LCD da botoeira para exibir o timer.
+```c++
+lcd.clear();
+lcd.print("Atencao");
 lcd.setCursor(0,1);
+lcd.print("00:");
 ```
-Preenche a linha com os caracteres de base para a animação.
-```c++
-lcd.print("   __________   ");
-```
-Posiciona o cursor na posição pré-determinada para o carácter da animação.
-```c++
-lcd.setCursor(posicao,1);
-```
-Escreve na tela o carácter no seu índice pré-determinado.
 
-> Neste contexto, o índice significa o quadro da animação.
+Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
+```c++
+if(t_amarelo > 9){
+	lcd.print(t_amarelo);
+} else {
+	lcd.print("0" + String(t_amarelo));
+}
+```
 
+Reproduz um sinal sonoro distinto através do buzzer.
 ```c++
-lcd.write(indice);
+tone(buzzer,750,100);
 ```
-Incrementa o índice do carácter.
+
+Decresce o timer para o estado atual.
 ```c++
-indice++;
+t_amarelo--;
 ```
-Condicional: se o índice passar do número de quadros do carácter da animação, o índice é reiniciado.
+
+**Condicional 2**: é executado quando o timer chega a 0 segundos.
 ```c++
-if(indice > 1)
-  indice = 0;
+if(t_amarelo < 1){
+	...
+}
 ```
-Incrementa a posição do carácter na tela.
+
+Para o contador.
 ```c++
-posicao++;
+contando = false;
 ```
-Condicional: se a posição do carácter passar do valor pré-determinado, a posição é reiniciada.
+
+Reseta o timer para este estado.
 ```c++
-if(posicao == 13)
-  posicao = 3;
+t_amarelo = 5;
 ```
+
+Transiciona para o próximo estado do autômato.
+```c++
+semaforo.transitionTo(Aberto);
+```
+
+_Fim do condicional 2._
+
+_Fim do condicional 1._
+
+#### aberto(){  
+
+Ativa o contador regressivo.
+```c++
+contando = true;
+```
+
+Chama os métodos para atualizar os painéis LED conforme o estado atual.
+- [vermelho_c()](#vermelho_c())
+- [verde_p()](#verde_p())
+```c++
+vermelho_c();
+verde_p();
+```
+
+Registra o momento em que estado foi carregado
+```c++
+millisAtual = millis();
+```
+
+**Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
+```c++
+if(millisAtual - millisInicial > intervalo && contando) {
+	...
+}
+```
+
+Atualiza o timer inicial.
+```c++
+millisInicial = millis();
+```
+
+Prepara a tela LCD da botoeira para exibir o timer.
+```c++
+lcd.clear();
+lcd.print("Aberto pedestre");
+lcd.setCursor(0,1);
+lcd.print("00:");
+```
+
+Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
+```c++
+if(t_aberto > 9){
+	lcd.print(t_aberto);
+} else {
+	lcd.print("0" + String(t_aberto));
+}
+```
+
+Reproduz um sinal sonoro distinto através do buzzer.
+```c++
+tone(buzzer,1000,100);
+```
+
+Decresce o timer para o estado atual.
+```c++
+t_aberto--;
+```
+
+**Condicional 2**: é executado quando o timer chega a 0 segundos.
+```c++
+if(t_aberto < 1){
+	...
+}
+```
+
+Para o contador.
+```c++
+contando = false;
+```
+
+Reseta o timer para este estado.
+```c++
+t_aberto = 10;
+```
+
+Transiciona para o próximo estado do autômato.
+```c++
+semaforo.transitionTo(Fechado);
+```
+
+_Fim do condicional 2._
+
+_Fim do condicional 1._
+
+#### abertoPCD(){
+
+Ativa o contador regressivo.
+```c++
+contando = true;
+```
+
+Chama os métodos para atualizar os painéis LED conforme o estado atual.
+- [vermelho_c()](#vermelho_c())
+- [verde_p()](#verde_p())
+```c++
+vermelho_c();
+verde_p();
+```
+
+Registra o momento em que estado foi carregado
+```c++
+millisAtual = millis();
+```
+
+**Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
+```c++
+if(millisAtual - millisInicial > intervalo && contando) {
+	...
+}
+```
+
+Atualiza o timer inicial.
+```c++
+millisInicial = millis();
+```
+
+Prepara a tela LCD da botoeira para exibir o timer.
+```c++
+lcd.clear();
+lcd.print("Aberto PcD");
+lcd.setCursor(0,1);
+lcd.print("00:");
+```
+
+Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
+```c++
+if(t_abertoPCD > 9){
+	lcd.print(t_abertoPCD);
+} else {
+	lcd.print("0" + String(t_abertoPCD));
+}
+```
+
+Reproduz um sinal sonoro distinto através do buzzer.
+```c++
+tone(buzzer,1000,100);
+```
+
+Decresce o timer para o estado atual.
+```c++
+t_abertoPCD--;
+```
+
+**Condicional 2**: é executado quando o timer chega a 0 segundos.
+```c++
+if(t_abertoPCD < 1){
+	...
+}
+```
+
+Para o contador.
+```c++
+contando = false;
+```
+
+Reseta o timer para este estado.
+```c++
+t_aberto = 10;
+t_abertoPCD = 30;
+```
+
+Transiciona para o próximo estado do autômato.
+```c++
+semaforo.transitionTo(Fechado);
+```
+
+_Fim do condicional 2._
+
+_Fim do condicional 1._
+
+### Controles dos painéis LED
+
+#### vermelho_c()
+
+Limpa os dados carregados no painel.
+```c++
+ws2812b_1.clear();
+```
+
+Controla LED's específicos de forma a gerar o desenho desejado.
+```c++
+for (int pixel = 0; pixel < 65; pixel++) {
+	if(pixel != 2 && pixel != 3 && pixel != 4 && pixel != 5 && pixel != 11 && pixel != 12 && pixel != 16 && pixel != 23 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 33 && pixel != 38 && pixel != 39 && pixel != 40 && pixel != 47 && pixel != 51 && pixel != 52 && pixel != 58 && pixel != 59 && pixel != 60 && pixel != 61)
+		ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(255, 0, 0));
+}
+```
+
+Carrega as informações no painel de forma a criar o desenho desejado.
+```c++
+ws2812b_1.show();
+```
+
+  
+
+#### amarelo_c()
+
+Limpa os dados carregados no painel.
+```c++
+ws2812b_1.clear();
+```
+
+Controla LED's específicos de forma a gerar o desenho desejado.
+```c++
+for (int pixel = 0; pixel < 65; pixel++) {
+	if(pixel != 3 && pixel != 4 && pixel != 11 && pixel != 12 && pixel != 19 && pixel != 20 && pixel != 27 && pixel != 28 && pixel != 35 && pixel != 36 && pixel != 51 && pixel != 52 && pixel != 59 && pixel != 60);
+	else
+		ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(255, 255, 0));
+}
+```
+
+Carrega as informações no painel de forma a criar o desenho desejado.
+```c++
+ws2812b_1.show();
+```
+
+#### verde_c()
+
+Limpa os dados carregados no painel.
+```c++
+ws2812b_1.clear();
+```
+
+Controla LED's específicos de forma a gerar o desenho desejado.
+```c++
+for (int pixel = 0; pixel < 65; pixel++) {
+	if(pixel != 3 && pixel != 4 && pixel != 10 && pixel != 11 && pixel != 12 && pixel != 13 && pixel != 17 && pixel != 18 && pixel != 21 && pixel != 22 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 35 && pixel != 36 && pixel != 39 && pixel != 42 && pixel != 43 && pixel != 44 && pixel != 45 && pixel != 49 && pixel != 50 && pixel != 53 && pixel != 54 && pixel != 56 && pixel != 57 && pixel != 62 && pixel != 63);
+	else
+		ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(0, 255, 0));
+}
+```
+
+Carrega as informações no painel de forma a criar o desenho desejado.
+```c++
+ws2812b_1.show();
+```
+
+#### vermelho_p()
+
+Limpa os dados carregados no painel.
+```c++
+ws2812b_2.clear();
+```
+
+Controla LED's específicos de forma a gerar o desenho desejado.
+```c++
+for (int pixel = 0; pixel < 65; pixel++) {
+	if(pixel != 2 && pixel != 3 && pixel != 4 && pixel != 5 && pixel != 11 && pixel != 12 && pixel != 16 && pixel != 23 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 33 && pixel != 38 && pixel != 39 && pixel != 40 && pixel != 47 && pixel != 51 && pixel != 52 && pixel != 58 && pixel != 59 && pixel != 60 && pixel != 61)
+		ws2812b_2.setPixelColor(pixel, ws2812b_2.Color(255, 0, 0));
+}
+```
+
+Carrega as informações no painel de forma a criar o desenho desejado.
+```c++
+ws2812b_2.show();
+```
+
+#### verde_p()
+
+Limpa os dados carregados no painel.
+```c++
+ws2812b_2.clear();
+```
+
+Controla LED's específicos de forma a gerar o desenho desejado.
+```c++
+for (int pixel = 0; pixel < 65; pixel++) {
+	if(pixel != 3 && pixel != 4 && pixel != 10 && pixel != 11 && pixel != 12 && pixel != 13 && pixel != 17 && pixel != 18 && pixel != 21 && pixel != 22 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 35 && pixel != 36 && pixel != 39 && pixel != 42 && pixel != 43 && pixel != 44 && pixel != 45 && pixel != 49 && pixel != 50 && pixel != 53 && pixel != 54 && pixel != 56 && pixel != 57 && pixel != 62 && pixel != 63);
+	else
+		ws2812b_2.setPixelColor(pixel, ws2812b_2.Color(0, 255, 0));
+}
+```
+
+Carrega as informações no painel de forma a criar o desenho desejado.
+```c++
+ws2812b_2.show();
+```
+
