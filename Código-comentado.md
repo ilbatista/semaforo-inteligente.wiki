@@ -110,7 +110,7 @@ botao.begin();
 **Condicional**: é executado caso o botão seja pressionado enquanto o semáforo está no status adequado (aberto para pedestres).
 ```c++
 if (botao.pressed() && semaforo.isInState(Aberto)){
-	...
+...
 }
 ```
 
@@ -161,7 +161,7 @@ millisAtual = millis();
 **Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
 ```c++
 if(millisAtual - millisInicial > intervalo && contando) {
-	...
+    ...
 }
 ```
 
@@ -181,9 +181,9 @@ lcd.print("00:");
 Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
 ```c++
 if(t_fechado > 9){
-	lcd.print(t_fechado);
+    lcd.print(t_fechado);
 } else {
-	lcd.print("0" + String(t_fechado));
+    lcd.print("0" + String(t_fechado));
 }
 ```
 
@@ -200,7 +200,7 @@ t_fechado--;
 **Condicional 2**: é executado quando o timer chega a 0 segundos.
 ```c++
 if(t_fechado < 1){
-	...
+    ...
 }
 ```
 
@@ -244,7 +244,7 @@ millisAtual = millis();
 **Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
 ```c++
 if(millisAtual - millisInicial > intervalo && contando) {
-	...
+    ...
 }
 ```
 
@@ -264,9 +264,9 @@ lcd.print("00:");
 Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
 ```c++
 if(t_amarelo > 9){
-	lcd.print(t_amarelo);
+    lcd.print(t_amarelo);
 } else {
-	lcd.print("0" + String(t_amarelo));
+    lcd.print("0" + String(t_amarelo));
 }
 ```
 
@@ -283,7 +283,7 @@ t_amarelo--;
 **Condicional 2**: é executado quando o timer chega a 0 segundos.
 ```c++
 if(t_amarelo < 1){
-	...
+    ...
 }
 ```
 
@@ -329,7 +329,7 @@ millisAtual = millis();
 **Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
 ```c++
 if(millisAtual - millisInicial > intervalo && contando) {
-	...
+    ...
 }
 ```
 
@@ -349,9 +349,9 @@ lcd.print("00:");
 Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
 ```c++
 if(t_aberto > 9){
-	lcd.print(t_aberto);
+    lcd.print(t_aberto);
 } else {
-	lcd.print("0" + String(t_aberto));
+    lcd.print("0" + String(t_aberto));
 }
 ```
 
@@ -368,7 +368,7 @@ t_aberto--;
 **Condicional 2**: é executado quando o timer chega a 0 segundos.
 ```c++
 if(t_aberto < 1){
-	...
+    ...
 }
 ```
 
@@ -414,7 +414,7 @@ millisAtual = millis();
 **Condicional 1**: é executado a cada 1 segundo se o contador estiver ativo.
 ```c++
 if(millisAtual - millisInicial > intervalo && contando) {
-	...
+    ...
 }
 ```
 
@@ -434,9 +434,9 @@ lcd.print("00:");
 Exibe o timer na tela. A posição do timer é ajustada de forma a exibir o timer no formato <kbd>minutos:segundos</kbd>.
 ```c++
 if(t_abertoPCD > 9){
-	lcd.print(t_abertoPCD);
+    lcd.print(t_abertoPCD);
 } else {
-	lcd.print("0" + String(t_abertoPCD));
+    lcd.print("0" + String(t_abertoPCD));
 }
 ```
 
@@ -453,7 +453,7 @@ t_abertoPCD--;
 **Condicional 2**: é executado quando o timer chega a 0 segundos.
 ```c++
 if(t_abertoPCD < 1){
-	...
+    ...
 }
 ```
 
@@ -489,8 +489,8 @@ ws2812b_1.clear();
 Controla LED's específicos de forma a gerar o desenho desejado.
 ```c++
 for (int pixel = 0; pixel < 65; pixel++) {
-	if(pixel != 2 && pixel != 3 && pixel != 4 && pixel != 5 && pixel != 11 && pixel != 12 && pixel != 16 && pixel != 23 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 33 && pixel != 38 && pixel != 39 && pixel != 40 && pixel != 47 && pixel != 51 && pixel != 52 && pixel != 58 && pixel != 59 && pixel != 60 && pixel != 61)
-		ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(255, 0, 0));
+    if(pixel != 2 && pixel != 3 && pixel != 4 && pixel != 5 && pixel != 11 && pixel != 12 && pixel != 16 && pixel != 23 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 33 && pixel != 38 && pixel != 39 && pixel != 40 && pixel != 47 && pixel != 51 && pixel != 52 && pixel != 58 && pixel != 59 && pixel != 60 && pixel != 61)
+        ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(255, 0, 0));
 }
 ```
 
@@ -511,9 +511,9 @@ ws2812b_1.clear();
 Controla LED's específicos de forma a gerar o desenho desejado.
 ```c++
 for (int pixel = 0; pixel < 65; pixel++) {
-	if(pixel != 3 && pixel != 4 && pixel != 11 && pixel != 12 && pixel != 19 && pixel != 20 && pixel != 27 && pixel != 28 && pixel != 35 && pixel != 36 && pixel != 51 && pixel != 52 && pixel != 59 && pixel != 60);
-	else
-		ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(255, 255, 0));
+    if(pixel != 3 && pixel != 4 && pixel != 11 && pixel != 12 && pixel != 19 && pixel != 20 && pixel != 27 && pixel != 28 && pixel != 35 && pixel != 36 && pixel != 51 && pixel != 52 && pixel != 59 && pixel != 60);
+    else
+        ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(255, 255, 0));
 }
 ```
 
@@ -532,9 +532,9 @@ ws2812b_1.clear();
 Controla LED's específicos de forma a gerar o desenho desejado.
 ```c++
 for (int pixel = 0; pixel < 65; pixel++) {
-	if(pixel != 3 && pixel != 4 && pixel != 10 && pixel != 11 && pixel != 12 && pixel != 13 && pixel != 17 && pixel != 18 && pixel != 21 && pixel != 22 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 35 && pixel != 36 && pixel != 39 && pixel != 42 && pixel != 43 && pixel != 44 && pixel != 45 && pixel != 49 && pixel != 50 && pixel != 53 && pixel != 54 && pixel != 56 && pixel != 57 && pixel != 62 && pixel != 63);
-	else
-		ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(0, 255, 0));
+    if(pixel != 3 && pixel != 4 && pixel != 10 && pixel != 11 && pixel != 12 && pixel != 13 && pixel != 17 && pixel != 18 && pixel != 21 && pixel != 22 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 35 && pixel != 36 && pixel != 39 && pixel != 42 && pixel != 43 && pixel != 44 && pixel != 45 && pixel != 49 && pixel != 50 && pixel != 53 && pixel != 54 && pixel != 56 && pixel != 57 && pixel != 62 && pixel != 63);
+    else
+        ws2812b_1.setPixelColor(pixel, ws2812b_1.Color(0, 255, 0));
 }
 ```
 
@@ -553,8 +553,8 @@ ws2812b_2.clear();
 Controla LED's específicos de forma a gerar o desenho desejado.
 ```c++
 for (int pixel = 0; pixel < 65; pixel++) {
-	if(pixel != 2 && pixel != 3 && pixel != 4 && pixel != 5 && pixel != 11 && pixel != 12 && pixel != 16 && pixel != 23 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 33 && pixel != 38 && pixel != 39 && pixel != 40 && pixel != 47 && pixel != 51 && pixel != 52 && pixel != 58 && pixel != 59 && pixel != 60 && pixel != 61)
-		ws2812b_2.setPixelColor(pixel, ws2812b_2.Color(255, 0, 0));
+    if(pixel != 2 && pixel != 3 && pixel != 4 && pixel != 5 && pixel != 11 && pixel != 12 && pixel != 16 && pixel != 23 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 33 && pixel != 38 && pixel != 39 && pixel != 40 && pixel != 47 && pixel != 51 && pixel != 52 && pixel != 58 && pixel != 59 && pixel != 60 && pixel != 61)
+        ws2812b_2.setPixelColor(pixel, ws2812b_2.Color(255, 0, 0));
 }
 ```
 
@@ -573,9 +573,9 @@ ws2812b_2.clear();
 Controla LED's específicos de forma a gerar o desenho desejado.
 ```c++
 for (int pixel = 0; pixel < 65; pixel++) {
-	if(pixel != 3 && pixel != 4 && pixel != 10 && pixel != 11 && pixel != 12 && pixel != 13 && pixel != 17 && pixel != 18 && pixel != 21 && pixel != 22 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 35 && pixel != 36 && pixel != 39 && pixel != 42 && pixel != 43 && pixel != 44 && pixel != 45 && pixel != 49 && pixel != 50 && pixel != 53 && pixel != 54 && pixel != 56 && pixel != 57 && pixel != 62 && pixel != 63);
-	else
-		ws2812b_2.setPixelColor(pixel, ws2812b_2.Color(0, 255, 0));
+    if(pixel != 3 && pixel != 4 && pixel != 10 && pixel != 11 && pixel != 12 && pixel != 13 && pixel != 17 && pixel != 18 && pixel != 21 && pixel != 22 && pixel != 24 && pixel != 25 && pixel != 30 && pixel != 31 && pixel != 32 && pixel != 35 && pixel != 36 && pixel != 39 && pixel != 42 && pixel != 43 && pixel != 44 && pixel != 45 && pixel != 49 && pixel != 50 && pixel != 53 && pixel != 54 && pixel != 56 && pixel != 57 && pixel != 62 && pixel != 63);
+    else
+        ws2812b_2.setPixelColor(pixel, ws2812b_2.Color(0, 255, 0));
 }
 ```
 
