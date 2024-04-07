@@ -223,7 +223,7 @@ _Fim do condicional 2._
 
 _Fim do condicional 1._
 
-#### amarelo(){
+#### amarelo()
 
 Ativa o contador regressivo.
 ```c++
@@ -306,7 +306,7 @@ _Fim do condicional 2._
 
 _Fim do condicional 1._
 
-#### aberto(){  
+#### aberto()  
 
 Ativa o contador regressivo.
 ```c++
@@ -391,7 +391,7 @@ _Fim do condicional 2._
 
 _Fim do condicional 1._
 
-#### abertoPCD(){
+#### abertoPCD()
 
 Ativa o contador regressivo.
 ```c++
